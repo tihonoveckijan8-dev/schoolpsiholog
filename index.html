@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindSpace — Психологические Тесты</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Modal Registration Window -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2>MindSpace</h2>
+        <p class="modal-subtitle">Войдите или зарегистрируйтесь, чтобы начать тестирование</p>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="login">Вход</button>
+        <button class="tab-btn" data-tab="register">Регистрация</button>
+      </div>
+
+      <!-- Login Form -->
+      <div class="tab-content active" id="loginTab">
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Электронная почта</label>
+            <input type="email" id="loginEmail" placeholder="example@email.com" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="loginPassword">Пароль</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required>
+          </div>
+          
+          <div class="form-checkbox">
+            <input type="checkbox" id="rememberMe">
+            <label for="rememberMe">Запомнить меня</label>
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-block">Войти</button>
+          
+          <div class="modal-footer">
+            <p>Нет аккаунта? <a href="#" class="switch-tab" data-target="register">Создать аккаунт</a></p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Register Form -->
+      <div class="tab-content" id="registerTab">
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="regName">Имя</label>
+            <input type="text" id="regName" placeholder="Иван" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="regEmail">Электронная почта</label>
+            <input type="email" id="regEmail" placeholder="example@email.com" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="regPassword">Пароль</label>
+            <input type="password" id="regPassword" placeholder="••••••••" required minlength="6">
+          </div>
+          
+          <div class="form-group">
+            <label for="regConfirmPassword">Подтвердите пароль</label>
+            <input type="password" id="regConfirmPassword" placeholder="••••••••" required>
+          </div>
+          
+          <div class="form-checkbox">
+            <input type="checkbox" id="acceptTerms" required>
+            <label for="acceptTerms">Я согласен с <a href="#">условиями</a> и <a href="#">политикой конфиденциальности</a></label>
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-block">Создать аккаунт</button>
+          
+          <div class="modal-footer">
+            <p>Уже есть аккаунт? <a href="#" class="switch-tab" data-target="login">Войти</a></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-content">
+        <a href="#home" class="logo">MindSpace</a>
+        <div class="nav-links">
+          <a href="#home">Главная</a>
+          <a href="#tests">Тесты</a>
+          <a href="#results">Результаты</a>
+          <a href="#about">О нас</a>
+        </div>
+        <div class="nav-user" id="navUser">
+          <span id="userName">Гость</span>
+          <button class="btn btn-logout" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home" class="section">
+    <div class="container">
+      <div class="hero">
+        <h1>Познайте себя через психологические тесты</h1>
+        <p class="hero-subtitle">Профессиональные психологические инструменты для самопознания и личностного роста</p>
+        <button class="btn btn-primary btn-large" id="startTestsBtn">Начать тестирование</button>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3>Научная основа</h3>
+          <p>Тесты разработаны совместно с практикующими психологами на основе проверенных методик</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-lock"></i>
+          </div>
+          <h3>Конфиденциальность</h3>
+          <p>Ваши данные надежно защищены. Результаты доступны только вам</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Детальный анализ</h3>
+          <p>Получайте подробные отчеты с персонализированными рекомендациями</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Доступ везде</h3>
+          <p>Проходите тесты на любом устройстве в любое удобное время</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tests Section -->
+  <section id="tests" class="section" style="display: none;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Доступные тесты</h2>
+        <p class="section-description">Выберите тест для начала. Каждый тест поможет вам узнать что-то новое о себе</p>
+      </div>
+      
+      <div class="tests-grid">
+        <div class="test-card" data-test="personality">
+          <div class="test-card-header">
+            <div class="test-icon">👤</div>
+            <div class="test-info">
+              <h3>Тип личности</h3>
+              <p>16 вопросов • 5-7 минут</p>
+            </div>
+          </div>
+          <p class="test-description">Узнайте свой тип личности по методике Майерс-Бриггс и получите рекомендации</p>
+          <button class="btn btn-secondary btn-block">Начать тест</button>
+        </div>
+        
+        <div class="test-card" data-test="emotional">
+          <div class="test-card-header">
+            <div class="test-icon">❤️</div>
+            <div class="test-info">
+              <h3>Эмоциональный интеллект</h3>
+              <p>12 вопросов • 4-6 минут</p>
+            </div>
+          </div>
+          <p class="test-description">Оцените свой уровень эмоционального интеллекта и научитесь управлять эмоциями</p>
+          <button class="btn btn-secondary btn-block">Начать тест</button>
+        </div>
+        
+        <div class="test-card" data-test="stress">
+          <div class="test-card-header">
+            <div class="test-icon">⚡</div>
+            <div class="test-info">
+              <h3>Уровень стресса</h3>
+              <p>10 вопросов • 3-5 минут</p>
+            </div>
+          </div>
+          <p class="test-description">Определите свой текущий уровень стресса и получите рекомендации по снижению</p>
+          <button class="btn btn-secondary btn-block">Начать тест</button>
+        </div>
+        
+        <div class="test-card" data-test="motivation">
+          <div class="test-card-header">
+            <div class="test-icon">🎯</div>
+            <div class="test-info">
+              <h3>Мотивация</h3>
+              <p>8 вопросов • 3-4 минуты</p>
+            </div>
+          </div>
+          <p class="test-description">Поймите, что вас мотивирует, и как достичь поставленных целей</p>
+          <button class="btn btn-secondary btn-block">Начать тест</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Test Session Section (Hidden by default) -->
+  <section id="testSession" class="section" style="display: none;">
+    <div class="container">
+      <div class="test-session-container">
+        <div class="test-header">
+          <button class="btn btn-back" id="backToTests">
+            <i class="fas fa-arrow-left"></i> Назад
+          </button>
+          <div class="progress-container">
+            <span id="questionCounter">Вопрос 1 из 10</span>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-container" id="questionContainer">
+          <!-- Questions will be loaded here dynamically -->
+        </div>
+
+        <div class="test-controls">
+          <button class="btn btn-secondary" id="prevBtn" style="display: none;">
+            <i class="fas fa-arrow-left"></i> Предыдущий
+          </button>
+          <button class="btn btn-primary" id="nextBtn">Далее <i class="fas fa-arrow-right"></i></button>
+          <button class="btn btn-primary" id="submitBtn" style="display: none;">Завершить тест</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Section -->
+  <section id="results" class="section" style="display: none;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Ваши результаты</h2>
+        <p class="section-description">Здесь отображаются результаты пройденных вами тестов</p>
+      </div>
+      
+      <div id="resultsList">
+        <div class="empty-state">
+          <div class="empty-icon">
+            <i class="fas fa-clipboard-list"></i>
+          </div>
+          <h3>Нет результатов</h3>
+          <p>Вы еще не прошли ни одного теста. Начните тестирование, чтобы увидеть результаты!</p>
+          <button class="btn btn-primary" id="goToTestsBtn">Перейти к тестам</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-content">
+        <h2>О нашем проекте</h2>
+        <p class="about-text">MindSpace — это платформа для психологического самопознания, созданная командой профессиональных психологов и разработчиков. Наша миссия — сделать психологические инструменты доступными для каждого человека.</p>
+        
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>Наша команда</h3>
+            <p>В команде работают сертифицированные психологи, психотерапевты и специалисты в области психологии личности.</p>
+          </div>
+          
+          <div class="about-card">
+            <h3>Научная основа</h3>
+            <p>Все тесты основаны на проверенных научных методиках и регулярно обновляются в соответствии с последними исследованиями.</p>
+          </div>
+          
+          <div class="about-card">
+            <h3>Безопасность</h3>
+            <p>Мы гарантируем полную конфиденциальность ваших данных. Результаты тестов доступны только вам и не передаются третьим лицам.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Test Result Modal -->
+  <div class="modal-overlay" id="resultModal" style="display: none;">
+    <div class="modal-container result-modal">
+      <div class="modal-close" id="closeResultModal">
+        <i class="fas fa-times"></i>
+      </div>
+      
+      <div class="result-header">
+        <h2 id="resultTestName">Тип личности</h2>
+        <p class="result-date" id="resultDate"></p>
+      </div>
+      
+      <div class="result-content" id="resultContent">
+        <!-- Results will be loaded here -->
+      </div>
+      
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="closeResultBtn">Закрыть</button>
+        <button class="btn btn-primary" id="retakeTestBtn">Пройти снова</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
